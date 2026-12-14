@@ -168,7 +168,7 @@ jobs:
                   repo-token: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Install wails3 CLI
-              run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0-alpha2.117
+              run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
 
             - name: Add Go bin to PATH
               shell: bash
@@ -232,7 +232,7 @@ jobs:
                   sudo apt-get install -y build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
 
             - name: Install wails3 CLI
-              run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0-alpha2.117
+              run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
 
             - name: Add Go bin to PATH
               run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
@@ -244,6 +244,7 @@ jobs:
               working-directory: desktop/bin
               run: |
                   mv pelagica.deb "pelagica-linux-amd64-${TAG}.deb"
+                  mv pelagica.rpm "pelagica-linux-amd64-${TAG}.rpm"
                   mv pelagica.pkg.tar.zst "pelagica-linux-amd64-${TAG}.pkg.tar.zst"
                   mv pelagica-x86_64.AppImage "pelagica-linux-amd64-${TAG}.AppImage"
 
@@ -253,6 +254,7 @@ jobs:
               run: |
                   gh release upload "$TAG" \
                     "desktop/bin/pelagica-linux-amd64-${TAG}.deb" \
+                    "desktop/bin/pelagica-linux-amd64-${TAG}.rpm" \
                     "desktop/bin/pelagica-linux-amd64-${TAG}.pkg.tar.zst" \
                     "desktop/bin/pelagica-linux-amd64-${TAG}.AppImage" \
                     --clobber
